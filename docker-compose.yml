@@ -1,0 +1,39 @@
+services:
+  # 1. El Cerebro (Tu script)
+  bot-app:
+    build: .
+    depends_on:
+      - db
+      - cache
+    environment:
+      
+      - TELEGRAM_TOKEN=your_telegram_token_here
+      - OPENAI_API_KEY=your_openai_key_here
+      - MI_CHAT_ID=7660683592
+      - DB_HOST=db
+      - REDIS_HOST=cache
+
+  # 2. La Base de Datos
+  db:
+    image: bitnami/postgresql:latest
+    ports:
+      - "5432:5432" # te permite conectar herramientas externas a tu pc
+    environment:
+      - POSTGRESQL_USERNAME=postgres
+      - POSTGRESQL_PASSWORD=mi_password_seguro
+      - POSTGRESQL_DATABASE=contabilidad_db
+
+  # 3. La Memoria Rápida
+  cache:
+    image: redis:alpine
+
+  # 4. El Visor Visual
+  pgadmin:
+    image: elestio/pgadmin
+    ports:
+      - "8080:80" # Entra a http://localhost:8080 en tu navegador
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    depends_on:
+      - db

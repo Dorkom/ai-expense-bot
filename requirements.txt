@@ -1,0 +1,6 @@
+python-telegram-bot==21.10
+openai
+psycopg2-binary
+redis
+python-dotenv
+requests
